@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React ln2 exercise</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <div class="Ecommerce-product" style="display: grid;
+    grid-template-columns: repeat(3,1fr);"></div>
+
+
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+     
+
+
+// ex 2a and 2b and 2c and 2d
+     function LoginForm(){
+
+        return(
+            <div>
+            <div><input type = "Email" placeholder="Email"/></div>
+            <div><input type = "password" placeholder="Password"/></div>
+            <button>Login</button>
+            <button>Sign up</button>
+        </div>
+        ) 
+        
+        
+     }
+   
+    function App(){
+        return (
+            <>
+              <p>Hello, welcome to my website</p>
+              <LoginForm/>
+                
+           </>
+        )
+    }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+
+
+      //ex 2e
+      function ProductsDetails({product,productprice,discountPrice,imgSrc}){
+        return (
+            <div>
+
+             <p>{product}</p>
+             <img src ={`img/${imgSrc}.png`} width="100px"/>
+             {!discountPrice ? (
+                 <p>${productprice}</p>
+             ):
+            (
+                <>
+                  <p><del>${productprice}</del></p>
+                  <p>${discountPrice}</p>
+                </>
+             )}
+             
+             
+            
+             
+              
+              <button>Add to Cart</button>
+            </div>
+        )
+      }
+
+      function Ecommerce(){
+        return (
+            <>
+            <ProductsDetails product="Cotton socks" productprice="10.90" discountPrice="5.45" imgSrc="cotton-socks"/>
+            <ProductsDetails product="Tennis balls" productprice="6.00" imgSrc="tennis-balls"/>
+            <ProductsDetails product="Plain T-shirt" productprice="7.99" discountPrice="5.00" imgSrc="plain-t-shirt"/>
+            </>
+      )
+      }
+    
+     const productInfo = document.querySelector('.Ecommerce-product') 
+      ReactDOM.createRoot(productInfo).render(<Ecommerce/>);
+    </script>
+  </body>
+</html>

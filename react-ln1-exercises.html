@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>react lesson-1</title>
+</head>
+<body>
+
+   <div class="display-button"></div>
+   <div class="display-text"></div>
+
+   <div class="display-item"></div>
+   <div class="item-cost"></div>
+   <div class="display-date"></div>
+   <div class="display-time"></div>
+   
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+  <!--ex 1a -->
+    <script type="text/babel">
+
+        const button = <button>Good Job!</button>
+        const element = document.querySelector('.display-button') ;
+
+        ReactDOM.createRoot(element).render(button)
+    </script>
+    <!--ex 1a completion-->
+
+
+    <!--ex 1b-->
+    <script type="text/babel">
+        const name = 'Mohamed Rifays';
+        const paragraph = (
+            <p>My Name is : {name}</p>
+        )
+    const para = document.querySelector('.display-text');
+
+        ReactDOM.createRoot(para).render(paragraph);
+    </script>
+    <!--ex 1b completed-->
+
+    <!--ex 1c-->
+    <script type="text/babel">
+      //this is ex-1d
+        const productCost = 10 +(8*2)
+        const shippingCost = 5;
+        console.log(productCost);
+        //ex-1d completed
+        const item = (
+            <div>
+            <p>Cotton Socks</p>
+            <p>Price: ${productCost}</p>
+            <button>Add to Cart</button>
+
+            </div>
+        )
+        const itemInfo = document.querySelector('.display-item');
+        ReactDOM.createRoot(itemInfo).render(item);
+       
+        //ex - 1f
+        const itemCost = (
+          <div>
+            <p>Product cost: ${productCost}</p> 
+            <p>Shipping cost: ${shippingCost}</p>
+            <p>Total cost: ${productCost+shippingCost}</p>
+            <button>Place your order</button>
+          </div>
+        )
+      
+        const costOfItem = document.querySelector('.item-cost');
+        
+
+        ReactDOM.createRoot(costOfItem).render(itemCost);
+        //ex - 1f completed
+    </script>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js">  
+    </script>
+    <!--ex-1g-->
+    <script type="text/babel">
+        
+         const date = (
+
+         
+            <p>today is : {dayjs().format('MMMM D')}</p>
+            
+           
+    )
+            
+        
+     const dates = document.querySelector('.display-date')
+
+     const root = ReactDOM.createRoot(dates)
+     root.render(date)
+ 
+    </script>
+
+   <!--ex 1g completed-->
+
+   <script type="text/babel">
+     const timer = document.querySelector('.display-time');
+     const roots = ReactDOM.createRoot(timer)
+  setInterval(()=>{
+   
+      const para =(  <p>current time : {dayjs().format('HH:mm:ss')}</p>
+    );
+       roots.render(para)
+  },1000)
+ 
+   </script>
+    
+</body>
+</html>

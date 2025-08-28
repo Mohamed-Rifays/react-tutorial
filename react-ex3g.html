@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React ex 3g</title>
+</head>
+<body>
+
+    <div class="container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    
+
+    <script type="text/babel">
+
+        
+        function App(){
+
+            const [inputValue,setInputValue] = React.useState('');
+
+            function saveInputValue(event){
+                setInputValue(event.target.value)
+            }
+
+
+        
+
+            function resetInputValue(){
+                setInputValue('')
+            }
+
+            function exampleInputValue(){
+                setInputValue("Alice")
+            }
+
+            
+             
+            return (
+                <>
+                 <input type="text" placeholder="enter a name here"
+                 size='30' onChange={saveInputValue}  value={inputValue}/>
+
+                 <button onClick={resetInputValue}>Reset</button>
+                 <button onClick={exampleInputValue}>Example</button>
+                 <p>Hello {inputValue}</p>
+                 </>
+            )
+        }
+
+const container = document.querySelector('.container');
+ReactDOM.createRoot(container).render(<App />)
+    </script>
+</body>
+</html>
